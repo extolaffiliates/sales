@@ -25,9 +25,16 @@ Then open http://localhost:8765.
 - The privacy notice is a draft. Amit must confirm the controller details.
 - No stock photos of doctors or clinics.
 
-## Hero background loop (added 26 Nov 2026)
+## Hero background shader (1 Dec 2026, replaced the 26 Nov video loop)
 
-- `website/media/hero-loop.webm` (0.25 MB) and `hero-loop.mp4` (1 MB, fallback): a 20-second silent loop at 1920×1080, with a slow zoom, a slight drift and a soft light pulse. It returns to its first frame, so the loop is seamless.
-- `website/media/hero-poster.jpg`: the still shown on phones, with reduced motion and data saver, and before the video starts.
-- Source: photo by Pawel Czerwinski on Unsplash (ID `0wFwSZn6I-I`). The Unsplash licence allows free commercial use and needs no credit; the download was recorded with Unsplash.
-- `js/site.js` attaches the video only at 861 px wide and up, and pauses it when the hero scrolls off screen. A dark overlay in `css/site.css` (`.film-bg::after`) keeps the headline readable.
+- An original WebGL "silk" shader in `js/site.js`, in the brand colours: ink #14181C, deep rust #5A2414, rust #C8552F and amber #F2A15C. It uses domain-warped noise folded through a sine, lit by a small offset sample, with film grain.
+- It's inspired by "Arka" by Vasi on 21st.dev. We didn't use Arka's code, which is locked behind a 21st.dev account and API key.
+- Performance: it draws at 60% resolution and about 30 fps, pauses off screen and when the tab is hidden, and freezes on one frame for reduced motion.
+- `media/hero-shader.jpg` is the still shown when WebGL isn't available.
+- The previous Unsplash video loop is in git history at commit f2f6cda.
+
+## Pathway section (1 Dec 2026)
+
+- When scrolled into view, the track fills from left to right. Each stage node pops as the line reaches it, 0.45s apart, and the cards rise in step. A pulse then keeps travelling the route.
+- Each card has a 5-segment progress meter. Stage 5 and the "after that" note are green.
+- Below 1000px the section switches to a vertical timeline. With reduced motion or no JavaScript, the finished state shows straight away.

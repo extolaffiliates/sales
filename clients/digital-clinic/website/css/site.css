@@ -183,18 +183,63 @@ section{padding-block:80px}
 .rule blockquote p{text-wrap:balance}
 .rule figcaption{margin-top:22px;font-size:.95rem}
 
-/* pathway, drawn like the template's roadmap */
-.path{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);border-top:2px solid var(--accent)}
-.path li{padding:22px 18px 0 0;display:flex;flex-direction:column;gap:8px;position:relative;min-width:0}
-.path li::before{content:"";position:absolute;top:-8px;left:0;width:14px;height:14px;border-radius:50%;background:var(--accent)}
-.path li.edge::before{background:var(--ink)}
-.path .n{font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+/* pathway: an animated route. A track fills left to right, each stage node lights up as the
+   line reaches it (0.45s apart), cards rise in step, and a pulse then keeps travelling the
+   route. Without JS, or with reduced motion, the finished state shows straight away. */
+.route{--node:38px;--gap:16px;--step:.45s;position:relative}
+.track{position:absolute;top:calc(var(--node)/2 - 1px);left:calc(var(--node)/2);right:calc((100% - 4*var(--gap))/5 - var(--node)/2);height:2px;background:var(--line);border-radius:2px}
+.track .fill{position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,var(--accent) 0%,var(--accent) 74%,var(--green) 100%);clip-path:inset(0 0 0 0)}
+.track .pulse{position:absolute;top:50%;left:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 25%,transparent),0 0 18px var(--accent);opacity:0}
+.path{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:var(--gap);position:relative}
+.path li{display:flex;flex-direction:column;gap:18px;min-width:0;position:relative}
+.node{width:var(--node);height:var(--node);border-radius:50%;display:grid;place-items:center;font:700 .95rem/1 var(--sans);background:var(--accent-deep);color:var(--on-accent);box-shadow:0 0 0 6px var(--surface);position:relative;z-index:1;transition:background .35s,color .35s,transform .35s}
+.path li.edge .node{background:var(--green)}
+.card{flex:1;display:flex;flex-direction:column;gap:8px;padding:18px 16px 20px;background:var(--bg);border:1px solid var(--line);border-radius:6px;transition:border-color .25s,transform .25s,box-shadow .25s}
+.path li:hover .card{border-color:var(--accent);transform:translateY(-3px);box-shadow:0 10px 24px -14px rgba(20,24,28,.35)}
+.path li:hover .node{transform:scale(1.1)}
+.path li.edge:hover .card{border-color:var(--green)}
+.path .n{font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-text)}
+.path li.edge .n{color:var(--green-text)}
+.path .of{color:var(--faint);font-weight:600}
+.path h3{font-size:1.05rem;overflow-wrap:normal;hyphens:auto}
 .path p{font-size:.93rem;color:var(--muted)}
+.meter{display:grid;grid-template-columns:repeat(5,1fr);gap:3px}
+.meter i{height:4px;border-radius:2px;background:var(--line)}
+.path li:nth-child(1) .meter i:nth-child(-n+1),.path li:nth-child(2) .meter i:nth-child(-n+2),.path li:nth-child(3) .meter i:nth-child(-n+3),.path li:nth-child(4) .meter i:nth-child(-n+4){background:var(--accent)}
+.path li:nth-child(5) .meter i{background:var(--green)}
 .after{margin-top:40px;padding:20px 24px;background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--green);border-radius:6px;max-width:72ch}
-@media (max-width:860px){
-  .path{grid-template-columns:1fr;border-top:0;border-left:2px solid var(--accent)}
-  .path li{padding:0 0 26px 24px}
-  .path li::before{top:5px;left:-8px}
+.after-tag{display:block;margin-bottom:6px;font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--green-text)}
+
+/* the reveal (only when JS is on and motion is allowed) */
+@media (prefers-reduced-motion: no-preference){
+  .js .route .fill{clip-path:inset(0 100% 0 0);transition:clip-path calc(var(--step)*4) linear .1s}
+  .js .route .path li .node{background:var(--surface);color:var(--faint);box-shadow:0 0 0 6px var(--surface),inset 0 0 0 2px var(--line)}
+  .js .route .card{opacity:0;transform:translateY(14px)}
+  .js .route .after{opacity:0;transform:translateY(10px)}
+  .js .route.in .fill{clip-path:inset(0 0 0 0)}
+  .js .route.in .path li .node{background:var(--accent-deep);color:var(--on-accent);box-shadow:0 0 0 6px var(--surface);animation:node-pop .5s ease-out both;animation-delay:calc(var(--i)*var(--step) + .1s);transition-delay:calc(var(--i)*var(--step) + .1s)}
+  .js .route.in .path li.edge .node{background:var(--green)}
+  .js .route.in .card{opacity:1;transform:none;transition:opacity .55s ease-out,transform .55s ease-out,border-color .25s,box-shadow .25s;transition-delay:calc(var(--i)*var(--step) + .2s),calc(var(--i)*var(--step) + .2s),0s,0s}
+  .js .route.in li:hover .card{transform:translateY(-3px)}
+  .js .route.in .after{opacity:1;transform:none;transition:opacity .6s ease-out 2.3s,transform .6s ease-out 2.3s}
+  .js .route.in .pulse{animation:route-pulse 5.5s cubic-bezier(.45,0,.55,1) 2.4s infinite}
+}
+@keyframes node-pop{0%{transform:scale(.6)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+@keyframes route-pulse{0%{left:0;opacity:0}8%{opacity:1}88%{opacity:1}100%{left:100%;opacity:0}}
+
+@media (max-width:1000px){
+  .route{--node:34px}
+  .track{display:none}
+  .path{grid-template-columns:1fr;gap:0}
+  .path li{flex-direction:row;gap:16px;padding-bottom:18px}
+  .path li .card{flex:1}
+  /* vertical connector from each node to the next */
+  .path li:not(:last-child)::after{content:"";position:absolute;left:calc(var(--node)/2 - 1px);top:var(--node);bottom:0;width:2px;background:linear-gradient(var(--accent),var(--accent)) top/2px 100% no-repeat,var(--line)}
+  .path li:nth-child(4)::after{background:linear-gradient(var(--accent),var(--green)) top/2px 100% no-repeat,var(--line)}
+}
+@media (max-width:1000px) and (prefers-reduced-motion: no-preference){
+  .js .route .path li::after{background-size:2px 0}
+  .js .route.in .path li::after{background-size:2px 100%;transition:background-size var(--step) linear;transition-delay:calc(var(--i)*var(--step) + .3s)}
 }
 
 /* ruled grid */
@@ -271,14 +316,15 @@ footer nav{display:flex;gap:20px}
 .doc .lede{margin-bottom:8px}
 .back{display:inline-block;margin-top:28px;font-weight:600;color:var(--accent-text)}
 
-/* Hero background film (header + hero band). The poster is the fallback everywhere; the loop
-   only plays where js/site.js attaches it. Overlay keeps the headline at full contrast. */
+/* Hero background (header + hero band): WebGL silk shader in a canvas, drawn by js/site.js.
+   The still image is the fallback when WebGL is unavailable. The overlay keeps the headline at
+   full contrast. */
 .film{position:relative;isolation:isolate;overflow:hidden}
 .film > .top,.film > .hero{position:relative;z-index:1}
-.film-bg{position:absolute;inset:0;z-index:0;background:#14181C url(../media/hero-poster.jpg) center/cover no-repeat}
-.film-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease}
-.film-video.on{opacity:1}
+.film-bg{position:absolute;inset:0;z-index:0;background:#14181C url(../media/hero-shader.jpg) center/cover no-repeat}
+.film-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.2s ease}
+.film-canvas.on{opacity:1}
 .film-bg::after{content:"";position:absolute;inset:0;background:
-  linear-gradient(90deg,rgba(20,24,28,.94) 0%,rgba(20,24,28,.82) 42%,rgba(20,24,28,.55) 72%,rgba(20,24,28,.62) 100%),
-  linear-gradient(180deg,rgba(20,24,28,.35) 0%,rgba(20,24,28,0) 25%,rgba(20,24,28,0) 75%,rgba(20,24,28,.9) 100%)}
-@media (max-width:860px){.film-bg::after{background:linear-gradient(180deg,rgba(20,24,28,.8) 0%,rgba(20,24,28,.9) 100%)}}
+  linear-gradient(90deg,rgba(20,24,28,.88) 0%,rgba(20,24,28,.66) 40%,rgba(20,24,28,.18) 72%,rgba(20,24,28,.3) 100%),
+  linear-gradient(180deg,rgba(20,24,28,.4) 0%,rgba(20,24,28,0) 22%,rgba(20,24,28,0) 78%,rgba(20,24,28,.85) 100%)}
+@media (max-width:860px){.film-bg::after{background:linear-gradient(180deg,rgba(20,24,28,.72) 0%,rgba(20,24,28,.86) 100%)}}

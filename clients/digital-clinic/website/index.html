@@ -122,12 +122,11 @@
 <a class="skip" href="#main">Skip to content</a>
 
 <div class="band film">
-<!-- Hero background loop. Photo: Pawel Czerwinski on Unsplash (Unsplash licence, free for
-     commercial use, no credit required). Animated as a 20s silent loop. Sources are attached by
-     js/site.js only on wider screens, when motion is allowed and data saver is off; otherwise
-     the poster still shows. -->
+<!-- Hero background: an original WebGL "silk" shader in the brand colours (ink, rust, amber),
+     with film grain. Drawn by js/site.js at reduced resolution, paused off screen, and frozen on
+     one frame for reduced motion. Without WebGL the still image in css/site.css shows instead. -->
 <div class="film-bg" aria-hidden="true">
-  <video class="film-video" muted loop playsinline preload="none" poster="media/hero-poster.jpg" data-webm="media/hero-loop.webm" data-mp4="media/hero-loop.mp4"></video>
+  <canvas class="film-canvas"></canvas>
 </div>
 <header class="top">
   <div class="wrap">
@@ -239,14 +238,59 @@
       <h2 id="pathway-h">Five stages from idea to commercialisation</h2>
       <p class="lede">Your diagnosis places the company on this pathway. It shows what has been done, what has been skipped, and what the next customer or investor will ask for.</p>
     </div>
-    <ol class="path">
-      <li><span class="n">Stage 1</span><h3>Ideation</h3><p>Shape the idea with the people who will use it and the people who will pay for it.</p></li>
-      <li><span class="n">Stage 2</span><h3>Proof of principle</h3><p>Test the riskiest assumption with a cheap prototype that is allowed to fail fast.</p></li>
-      <li><span class="n">Stage 3</span><h3>Ready to sell</h3><p>Put in place what your market requires before it can buy: compliance, contracts, data protection, IP.</p></li>
-      <li><span class="n">Stage 4</span><h3>First customers</h3><p>Run pilots with agreed measures, so each one produces evidence and a reference.</p></li>
-      <li class="edge"><span class="n">Stage 5</span><h3>Commercialisation</h3><p>Turn pilots into contracts. Set pricing, a repeatable sales process and recurring revenue.</p></li>
-    </ol>
-    <p class="after"><strong>And after that.</strong> Commercialisation is where a lot of advisers leave. A non-executive stays. Once the company is trading we remain on the board or alongside it, for growth, funding rounds and the decisions that get harder as the company gets bigger.</p>
+    <!-- Animated when scrolled into view (js/site.js adds .in): the track fills left to right,
+         each stage lights up as the line reaches it, then a pulse keeps travelling the route. -->
+    <div class="route" data-reveal>
+      <div class="track" aria-hidden="true"><span class="fill"></span><span class="pulse"></span></div>
+      <ol class="path">
+      <li style="--i:0">
+        <span class="node" aria-hidden="true">1</span>
+        <div class="card">
+          <span class="n">Stage 1 <span class="of">of 5</span></span>
+          <span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          <h3>Ideation</h3>
+          <p>Shape the idea with the people who will use it and the people who will pay for it.</p>
+        </div>
+      </li>
+      <li style="--i:1">
+        <span class="node" aria-hidden="true">2</span>
+        <div class="card">
+          <span class="n">Stage 2 <span class="of">of 5</span></span>
+          <span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          <h3>Proof of principle</h3>
+          <p>Test the riskiest assumption with a cheap prototype that is allowed to fail fast.</p>
+        </div>
+      </li>
+      <li style="--i:2">
+        <span class="node" aria-hidden="true">3</span>
+        <div class="card">
+          <span class="n">Stage 3 <span class="of">of 5</span></span>
+          <span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          <h3>Ready to sell</h3>
+          <p>Put in place what your market requires before it can buy: compliance, contracts, data protection, IP.</p>
+        </div>
+      </li>
+      <li style="--i:3">
+        <span class="node" aria-hidden="true">4</span>
+        <div class="card">
+          <span class="n">Stage 4 <span class="of">of 5</span></span>
+          <span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          <h3>First customers</h3>
+          <p>Run pilots with agreed measures, so each one produces evidence and a reference.</p>
+        </div>
+      </li>
+      <li class="edge" style="--i:4">
+        <span class="node" aria-hidden="true">5</span>
+        <div class="card">
+          <span class="n">Stage 5 <span class="of">of 5</span></span>
+          <span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          <h3>Commercialisation</h3>
+          <p>Turn pilots into contracts. Set pricing, a repeatable sales process and recurring revenue.</p>
+        </div>
+      </li>
+      </ol>
+      <p class="after"><span class="after-tag" aria-hidden="true">Stage 5 and beyond</span><strong>And after that.</strong> Commercialisation is where a lot of advisers leave. A non-executive stays. Once the company is trading we remain on the board or alongside it, for growth, funding rounds and the decisions that get harder as the company gets bigger.</p>
+    </div>
   </div>
 </section>
 

@@ -1,30 +1,108 @@
 (function () {
   'use strict';
 
-  /* Hero background loop: attach the video only on wider screens, with motion allowed and
-     data saver off. Everyone else keeps the still poster. */
-  var film = document.querySelector('.film-video');
-  if (film) {
-    var conn = navigator.connection || {};
-    var wide = window.matchMedia('(min-width: 861px)').matches;
-    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (wide && !still && !conn.saveData) {
-      [['webm', 'video/webm'], ['mp4', 'video/mp4']].forEach(function (t) {
-        var s = document.createElement('source');
-        s.src = film.getAttribute('data-' + t[0]); s.type = t[1];
-        film.appendChild(s);
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Hero background: original "silk" shader (domain-warped noise folded through a sine,
+     lit by a small offset sample) in the brand colours, with film grain. Drawn at reduced
+     resolution and about 30 fps, paused when off screen or the tab is hidden, and frozen on
+     a single frame for reduced motion. */
+  var canvas = document.querySelector('.film-canvas');
+  var gl = canvas && (canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' }) ||
+                      canvas.getContext('experimental-webgl'));
+  if (gl) {
+    var VS = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+    var FS = [
+      'precision highp float;',
+      'uniform vec2 u_res;uniform float u_time;',
+      'uniform vec3 c0,c1,c2,c3;',
+      'float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}',
+      'float noise(vec2 p){vec2 i=floor(p),f=fract(p);vec2 u=f*f*(3.-2.*f);',
+      ' return mix(mix(hash(i),hash(i+vec2(1.,0.)),u.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),u.x),u.y);}',
+      'float fbm(vec2 p){float v=0.,a=.5;mat2 m=mat2(1.6,1.2,-1.2,1.6);',
+      ' for(int i=0;i<4;i++){v+=a*noise(p);p=m*p;a*=.5;}return v;}',
+      'float silk(vec2 p,float t){',
+      ' vec2 q=vec2(fbm(p*.8+vec2(0.,t*.06)),fbm(p*.8+vec2(5.2,1.3)-t*.05));',
+      ' vec2 r=vec2(fbm(p*.8+2.*q+vec2(1.7,9.2)+t*.07),fbm(p*.8+2.*q+vec2(8.3,2.8)-t*.05));',
+      ' float f=fbm(p*.7+1.8*r);',
+      ' return .5+.5*sin(3.6*(p.x*.6-p.y*.8)+10.*f+t*.12);}',
+      'void main(){',
+      ' vec2 uv=gl_FragCoord.xy/u_res;',
+      ' vec2 p=(gl_FragCoord.xy-.5*u_res)/u_res.y*1.5;',
+      ' float t=u_time;',
+      ' float s=silk(p,t);',
+      ' float s2=silk(p+vec2(.012,.01),t);',
+      ' float light=clamp((s-s2)*9.+.5,0.,1.);',
+      ' vec3 col=mix(c0,c1,smoothstep(.2,.6,s));',
+      ' col=mix(col,c2,smoothstep(.55,.88,s));',
+      ' col=mix(col,c3,smoothstep(.8,1.,s)*smoothstep(.45,1.,light)*.85);',
+      ' col+=(light-.5)*.22*vec3(1.,.62,.4)*smoothstep(.3,.95,s);',
+      ' float mask=smoothstep(.05,.8,uv.x)*(.6+.4*smoothstep(0.,.7,uv.y));',
+      ' col=mix(c0,col,.2+.8*mask);',
+      ' col*=1.-.3*pow(length(uv-.5)*1.15,2.);',
+      ' col+=(hash(gl_FragCoord.xy+fract(t*7.)*97.)-.5)*.06;',
+      ' gl_FragColor=vec4(col,1.);}'
+    ].join('\n');
+    var sh = function (type, src) { var o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return o; };
+    var prog = gl.createProgram();
+    gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS));
+    gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS));
+    gl.linkProgram(prog);
+    if (gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+      gl.useProgram(prog);
+      var buf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+      var loc = gl.getAttribLocation(prog, 'a');
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      var hex = function (h) { return [1, 3, 5].map(function (i) { return parseInt(h.substr(i, 2), 16) / 255; }); };
+      /* ink, rust deep, rust, warm amber highlight */
+      [['c0', '#14181C'], ['c1', '#5A2414'], ['c2', '#C8552F'], ['c3', '#F2A15C']].forEach(function (c) {
+        gl.uniform3fv(gl.getUniformLocation(prog, c[0]), hex(c[1]));
       });
-      film.addEventListener('playing', function () { film.classList.add('on'); }, { once: true });
-      film.load();
-      var play = function () { var p = film.play(); if (p && p.catch) p.catch(function () {}); };
-      play();
-      /* pause when the hero is off screen, to save battery */
-      if ('IntersectionObserver' in window) {
-        new IntersectionObserver(function (es) {
-          if (es[0].isIntersecting) play(); else film.pause();
-        }).observe(film.parentNode);
+      var uRes = gl.getUniformLocation(prog, 'u_res'), uTime = gl.getUniformLocation(prog, 'u_time');
+      var SCALE = 0.6, SPEED = 0.35;
+      var size = function () {
+        var w = Math.max(1, Math.round(canvas.clientWidth * SCALE)), h = Math.max(1, Math.round(canvas.clientHeight * SCALE));
+        if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; gl.viewport(0, 0, w, h); }
+        gl.uniform2f(uRes, w, h);
+      };
+      var t0 = performance.now(), last = 0, raf = 0, visible = true, offset = 12.0;
+      var draw = function (now) {
+        size();
+        gl.uniform1f(uTime, offset + (reduce ? 0 : (now - t0) / 1000 * SPEED));
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+        canvas.classList.add('on');
+      };
+      var loop = function (now) {
+        raf = 0;
+        if (!visible || document.hidden) return;
+        if (now - last > 33) { last = now; draw(now); }
+        raf = requestAnimationFrame(loop);
+      };
+      var start = function () { if (!raf && !reduce) raf = requestAnimationFrame(loop); };
+      draw(performance.now());
+      if (!reduce) {
+        start();
+        document.addEventListener('visibilitychange', start);
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver(function (es) { visible = es[0].isIntersecting; start(); }).observe(canvas);
+        }
       }
+      window.addEventListener('resize', function () { if (reduce) draw(performance.now()); });
     }
+  }
+
+  /* Scroll reveals: add .in once the element is a quarter visible (the CSS does the rest). */
+  var reveals = document.querySelectorAll('[data-reveal]');
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.25 });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add('in'); });
   }
 
   /* Mobile menu */
