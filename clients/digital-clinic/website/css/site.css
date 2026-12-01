@@ -194,12 +194,15 @@ section{padding-block:80px}
 @media (max-width:860px){.fail,.fail:nth-child(4),.fail:nth-child(5){grid-column:span 6}}
 
 /* headline band */
-.rule{background:var(--accent-deep);color:var(--on-accent);padding-block:88px}
+.rule{background:var(--accent-deep);color:var(--on-accent);padding-block:clamp(72px,10vw,120px);text-align:center}
 .rule .eyebrow{color:var(--on-accent)}
-.rule figure{margin:0}
-.rule blockquote{margin:18px 0 0;padding:0;font-family:var(--serif);font-size:clamp(2.3rem,5.6vw,4.1rem);font-weight:400;line-height:1.04;letter-spacing:-0.01em;max-width:18ch}
+.rule figure{margin:0 auto;display:flex;flex-direction:column;align-items:center}
+/* the line spans the band, centred, on two balanced lines */
+.rule blockquote{margin:22px 0 0;padding:0;font-family:var(--serif);font-size:clamp(2.6rem,12.5vw,12rem);font-weight:400;line-height:.94;letter-spacing:-0.02em;max-width:none;width:100%}
+@media (max-width:640px){.rule blockquote{font-size:15vw}}
 .rule blockquote p{text-wrap:balance}
-.rule figcaption{margin-top:22px;font-size:.95rem}
+.rule figcaption{margin-top:28px;font-size:1rem;display:flex;align-items:center;gap:14px}
+.rule figcaption::before,.rule figcaption::after{content:"";width:32px;height:1px;background:currentColor;opacity:.55}
 
 /* pathway: collapsing-cards accordion. Active stage flex 2.8, others 0.7 with a number and
    a vertical label. Backgrounds are crops of the hero shader still, tinted rust (green for
