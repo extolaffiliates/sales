@@ -33,8 +33,11 @@ Then open http://localhost:8765.
 - `media/hero-shader.jpg` is the still shown when WebGL isn't available.
 - The previous Unsplash video loop is in git history at commit f2f6cda.
 
-## Pathway section (1 Dec 2026)
+## Pathway section (1 Dec 2026): collapsing-cards accordion
 
-- When scrolled into view, the track fills from left to right. Each stage node pops as the line reaches it, 0.45s apart, and the cards rise in step. A pulse then keeps travelling the route.
-- Each card has a 5-segment progress meter. Stage 5 and the "after that" note are green.
-- Below 1000px the section switches to a vertical timeline. With reduced motion or no JavaScript, the finished state shows straight away.
+- Inspired by the Cue "Collapsing Cards Accordion" (cue115), rebuilt in plain HTML, CSS and JS rather than adding React, shadcn or Tailwind to a static site.
+- The active stage expands (flex 2.8). The others collapse to a number and a vertical label.
+- Backgrounds are crops of `media/hero-shader.jpg`, tinted rust, with stage 5 green. No stock photos.
+- It steps through the stages every 5.5s while in view, with a timer bar, until the visitor hovers, taps or uses the keyboard. Arrow keys move between stages.
+- Phones get a vertical stack. With reduced motion it doesn't step through on its own. Without JS it shows as a plain list.
+- Each card links to the contact form ("Book a consultation").

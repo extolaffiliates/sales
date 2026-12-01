@@ -238,56 +238,88 @@
       <h2 id="pathway-h">Five stages from idea to commercialisation</h2>
       <p class="lede">Your diagnosis places the company on this pathway. It shows what has been done, what has been skipped, and what the next customer or investor will ask for.</p>
     </div>
-    <!-- Animated when scrolled into view (js/site.js adds .in): the track fills left to right,
-         each stage lights up as the line reaches it, then a pulse keeps travelling the route. -->
+    <!-- Pathway accordion (idea from the Cue "collapsing cards" component, rebuilt in plain
+         HTML/CSS/JS). The active stage expands; the others collapse to a number and a vertical
+         label. It steps through the stages on its own while in view, until the visitor hovers,
+         taps or tabs into it. Backgrounds are crops of our own shader still, tinted per stage.
+         Without JS it shows as a plain list; with reduced motion it does not auto-advance. -->
     <div class="route" data-reveal>
-      <div class="track" aria-hidden="true"><span class="fill"></span><span class="pulse"></span></div>
-      <ol class="path">
-      <li style="--i:0">
-        <span class="node" aria-hidden="true">1</span>
-        <div class="card">
-          <span class="n">Stage 1 <span class="of">of 5</span></span>
-          <span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-          <h3>Ideation</h3>
-          <p>Shape the idea with the people who will use it and the people who will pay for it.</p>
-        </div>
-      </li>
-      <li style="--i:1">
-        <span class="node" aria-hidden="true">2</span>
-        <div class="card">
-          <span class="n">Stage 2 <span class="of">of 5</span></span>
-          <span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-          <h3>Proof of principle</h3>
-          <p>Test the riskiest assumption with a cheap prototype that is allowed to fail fast.</p>
-        </div>
-      </li>
-      <li style="--i:2">
-        <span class="node" aria-hidden="true">3</span>
-        <div class="card">
-          <span class="n">Stage 3 <span class="of">of 5</span></span>
-          <span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-          <h3>Ready to sell</h3>
-          <p>Put in place what your market requires before it can buy: compliance, contracts, data protection, IP.</p>
-        </div>
-      </li>
-      <li style="--i:3">
-        <span class="node" aria-hidden="true">4</span>
-        <div class="card">
-          <span class="n">Stage 4 <span class="of">of 5</span></span>
-          <span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-          <h3>First customers</h3>
-          <p>Run pilots with agreed measures, so each one produces evidence and a reference.</p>
-        </div>
-      </li>
-      <li class="edge" style="--i:4">
-        <span class="node" aria-hidden="true">5</span>
-        <div class="card">
-          <span class="n">Stage 5 <span class="of">of 5</span></span>
-          <span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-          <h3>Commercialisation</h3>
-          <p>Turn pilots into contracts. Set pricing, a repeatable sales process and recurring revenue.</p>
-        </div>
-      </li>
+      <ol class="stages">
+        <li class="stage is-active" style="--i:0;--pos:8%">
+          <span class="stage-bg" aria-hidden="true"></span>
+          <button class="stage-tab" type="button" id="stage-1-tab" aria-controls="stage-1-body" aria-expanded="true">
+            <span class="stage-num">01</span>
+            <span class="stage-word">Ideation</span>
+          </button>
+          <div class="stage-body" id="stage-1-body" role="region" aria-labelledby="stage-1-tab">
+            <span class="n">Stage 1 <span class="of">of 5</span></span>
+            <span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+            <h3>Ideation</h3>
+            <p>Shape the idea with the people who will use it and the people who will pay for it.</p>
+            <a class="stage-cta" href="#contact">Book a consultation <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          </div>
+          <span class="stage-timer" aria-hidden="true"></span>
+        </li>
+        <li class="stage" style="--i:1;--pos:30%">
+          <span class="stage-bg" aria-hidden="true"></span>
+          <button class="stage-tab" type="button" id="stage-2-tab" aria-controls="stage-2-body" aria-expanded="false">
+            <span class="stage-num">02</span>
+            <span class="stage-word">Proof of principle</span>
+          </button>
+          <div class="stage-body" id="stage-2-body" role="region" aria-labelledby="stage-2-tab">
+            <span class="n">Stage 2 <span class="of">of 5</span></span>
+            <span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+            <h3>Proof of principle</h3>
+            <p>Test the riskiest assumption with a cheap prototype that is allowed to fail fast.</p>
+            <a class="stage-cta" href="#contact">Book a consultation <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          </div>
+          <span class="stage-timer" aria-hidden="true"></span>
+        </li>
+        <li class="stage" style="--i:2;--pos:52%">
+          <span class="stage-bg" aria-hidden="true"></span>
+          <button class="stage-tab" type="button" id="stage-3-tab" aria-controls="stage-3-body" aria-expanded="false">
+            <span class="stage-num">03</span>
+            <span class="stage-word">Ready to sell</span>
+          </button>
+          <div class="stage-body" id="stage-3-body" role="region" aria-labelledby="stage-3-tab">
+            <span class="n">Stage 3 <span class="of">of 5</span></span>
+            <span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+            <h3>Ready to sell</h3>
+            <p>Put in place what your market requires before it can buy: compliance, contracts, data protection, IP.</p>
+            <a class="stage-cta" href="#contact">Book a consultation <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          </div>
+          <span class="stage-timer" aria-hidden="true"></span>
+        </li>
+        <li class="stage" style="--i:3;--pos:74%">
+          <span class="stage-bg" aria-hidden="true"></span>
+          <button class="stage-tab" type="button" id="stage-4-tab" aria-controls="stage-4-body" aria-expanded="false">
+            <span class="stage-num">04</span>
+            <span class="stage-word">First customers</span>
+          </button>
+          <div class="stage-body" id="stage-4-body" role="region" aria-labelledby="stage-4-tab">
+            <span class="n">Stage 4 <span class="of">of 5</span></span>
+            <span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+            <h3>First customers</h3>
+            <p>Run pilots with agreed measures, so each one produces evidence and a reference.</p>
+            <a class="stage-cta" href="#contact">Book a consultation <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          </div>
+          <span class="stage-timer" aria-hidden="true"></span>
+        </li>
+        <li class="stage edge" style="--i:4;--pos:96%">
+          <span class="stage-bg" aria-hidden="true"></span>
+          <button class="stage-tab" type="button" id="stage-5-tab" aria-controls="stage-5-body" aria-expanded="false">
+            <span class="stage-num">05</span>
+            <span class="stage-word">Commercialisation</span>
+          </button>
+          <div class="stage-body" id="stage-5-body" role="region" aria-labelledby="stage-5-tab">
+            <span class="n">Stage 5 <span class="of">of 5</span></span>
+            <span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+            <h3>Commercialisation</h3>
+            <p>Turn pilots into contracts. Set pricing, a repeatable sales process and recurring revenue.</p>
+            <a class="stage-cta" href="#contact">Book a consultation <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          </div>
+          <span class="stage-timer" aria-hidden="true"></span>
+        </li>
       </ol>
       <p class="after"><span class="after-tag" aria-hidden="true">Stage 5 and beyond</span><strong>And after that.</strong> Commercialisation is where a lot of advisers leave. A non-executive stays. Once the company is trading we remain on the board or alongside it, for growth, funding rounds and the decisions that get harder as the company gets bigger.</p>
     </div>

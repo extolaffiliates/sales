@@ -94,6 +94,47 @@
     }
   }
 
+  /* Pathway accordion: hover (mouse), tap or keyboard focus opens a stage. While in view it
+     steps through the stages on its own until the visitor interacts, then it stops for good. */
+  var stagesEl = document.querySelector('.stages');
+  if (stagesEl) {
+    var items = Array.prototype.slice.call(stagesEl.querySelectorAll('.stage'));
+    var DWELL = 5500, current = 0, timer = 0, userTook = false, inView = false;
+    var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    stagesEl.style.setProperty('--dwell', DWELL + 'ms');
+    var setActive = function (n) {
+      current = n;
+      items.forEach(function (li, i) {
+        var on = i === n;
+        li.classList.toggle('is-active', on);
+        li.querySelector('.stage-tab').setAttribute('aria-expanded', on ? 'true' : 'false');
+        /* restart the timer bar animation on the newly active card */
+        var bar = li.querySelector('.stage-timer'); bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = '';
+      });
+    };
+    var stopAuto = function () { userTook = true; stagesEl.classList.remove('auto'); clearTimeout(timer); };
+    var schedule = function () {
+      clearTimeout(timer);
+      if (userTook || reduce || !inView) { stagesEl.classList.remove('auto'); return; }
+      stagesEl.classList.add('auto');
+      timer = setTimeout(function () { setActive((current + 1) % items.length); schedule(); }, DWELL);
+    };
+    items.forEach(function (li, i) {
+      if (finePointer) li.addEventListener('mouseenter', function () { stopAuto(); setActive(i); });
+      li.addEventListener('click', function (e) { if (e.target.closest('a')) return; stopAuto(); setActive(i); });
+      li.querySelector('.stage-tab').addEventListener('focus', function () { stopAuto(); setActive(i); });
+      li.querySelector('.stage-tab').addEventListener('keydown', function (e) {
+        var k = e.key, d = (k === 'ArrowRight' || k === 'ArrowDown') ? 1 : (k === 'ArrowLeft' || k === 'ArrowUp') ? -1 : 0;
+        if (!d) return;
+        e.preventDefault();
+        items[(i + d + items.length) % items.length].querySelector('.stage-tab').focus();
+      });
+    });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { inView = es[0].isIntersecting; schedule(); }, { threshold: 0.35 }).observe(stagesEl);
+    }
+  }
+
   /* Scroll reveals: add .in once the element is a quarter visible (the CSS does the rest). */
   var reveals = document.querySelectorAll('[data-reveal]');
   if ('IntersectionObserver' in window && !reduce) {
