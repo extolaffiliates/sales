@@ -146,6 +146,16 @@
     reveals.forEach(function (el) { el.classList.add('in'); });
   }
 
+  /* Hover glow: the light follows the pointer across any .btn */
+  document.querySelectorAll('.btn').forEach(function (b) {
+    b.addEventListener('pointermove', function (e) {
+      var r = b.getBoundingClientRect();
+      b.style.setProperty('--gx', (e.clientX - r.left) + 'px');
+      b.style.setProperty('--gy', (e.clientY - r.top) + 'px');
+    });
+    b.addEventListener('pointerleave', function () { b.style.removeProperty('--gx'); b.style.removeProperty('--gy'); });
+  });
+
   /* Mobile menu */
   var nav = document.getElementById('nav');
   var toggle = nav && nav.querySelector('.nav-toggle');

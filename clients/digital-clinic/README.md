@@ -41,3 +41,9 @@ Then open http://localhost:8765.
 - It steps through the stages every 5.5s while in view, with a timer bar, until the visitor hovers, taps or uses the keyboard. Arrow keys move between stages.
 - Phones get a vertical stack. With reduced motion it doesn't step through on its own. Without JS it shows as a plain list.
 - Each card links to the contact form ("Book a consultation").
+
+## Buttons: hover glow (1 Dec 2026)
+
+- Inspired by "Hover Glow Button" by Hossain Jahed on 21st.dev. Its code is locked behind an API key and its licence is listed as "unknown", so this is our own build.
+- On every `.btn`, a soft amber light follows the pointer (js/site.js sets `--gx`/`--gy`) and a warm halo appears around the button. Keyboard focus shows the glow centred.
+- "Get in touch" and "Book a consultation" also have an arrow that nudges right on hover. The header "Get in touch" has a slow idle shimmer, which is turned off for reduced motion.
