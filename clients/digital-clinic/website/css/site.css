@@ -242,7 +242,7 @@ html:not(.js) .m-desc{max-height:none;opacity:1}
 .method[data-phase="4"] .demo-cta{background:var(--mint);color:#0F2A26}
 @media (prefers-reduced-motion: reduce){.scan-text::after{display:none}.out::after{animation:none}}
 
-@media (min-width:1081px){.method{align-items:start;min-height:724px}.demo{margin-top:clamp(0px,2vw,24px)}}
+@media (min-width:1081px){.method{align-items:start;min-height:740px}.demo{margin-top:clamp(0px,2vw,24px)}}
 @media (max-width:1080px){.method{grid-template-columns:1fr}.m-desc{max-height:none;opacity:1;margin-top:2px}}
 @media (max-width:640px){
   .method{border-radius:14px;padding:24px 18px}
