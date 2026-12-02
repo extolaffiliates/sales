@@ -198,19 +198,31 @@
     counters.forEach(function (el) { cio.observe(el); });
   }
 
-  /* iSlot illustration: referral -> slot booked -> result back, then repeat, while in view */
+  /* iSlot illustration: referral arrives (1) -> flies into the free slot (2) -> scanned (3) ->
+     result goes back (4) -> fade (5) -> reset (0, without transitions), while in view. */
   var islot = document.querySelector('.islot-demo');
   if (islot && !reduce && 'IntersectionObserver' in window) {
-    var iS = 3, iT = 0, iIn = false, iDur = [900, 1500, 1500, 3200];
+    var iS = 4, iT = 0, iIn = false, iDur = [500, 1900, 1700, 1700, 2600, 600];
+    var iSet = function (n) {
+      if (n === 0) {
+        islot.classList.add('snap');
+        islot.setAttribute('data-s', '0');
+        void islot.offsetWidth;
+        requestAnimationFrame(function () { islot.classList.remove('snap'); });
+      } else {
+        islot.setAttribute('data-s', String(n));
+      }
+      iS = n;
+    };
     var iTick = function () {
       clearTimeout(iT);
       if (!iIn) return;
-      iT = setTimeout(function () { iS = (iS + 1) % 4; islot.setAttribute('data-s', String(iS)); iTick(); }, iDur[iS]);
+      iT = setTimeout(function () { iSet((iS + 1) % 6); iTick(); }, iDur[iS]);
     };
     var iStarted = false;
     new IntersectionObserver(function (es) {
       iIn = es[0].isIntersecting;
-      if (iIn && !iStarted) { iStarted = true; iS = 0; islot.setAttribute('data-s', '0'); }
+      if (iIn && !iStarted) { iStarted = true; iSet(0); }
       iTick();
     }, { threshold: 0.4 }).observe(islot);
   }
