@@ -47,3 +47,15 @@ Then open http://localhost:8765.
 - Inspired by "Hover Glow Button" by Hossain Jahed on 21st.dev. Its code is locked behind an API key and its licence is listed as "unknown", so this is our own build.
 - On every `.btn`, a soft amber light follows the pointer (js/site.js sets `--gx`/`--gy`) and a warm halo appears around the button. Keyboard focus shows the glow centred.
 - "Get in touch" and "Book a consultation" also have an arrow that nudges right on hover. The header "Get in touch" has a slow idle shimmer, which is turned off for reduced motion.
+
+## Method section (2 Dec 2026): product panel
+
+- Inspired by the Spade.com "Analytics & AI" panel and rebuilt for the clinic: a dark rounded panel with faint contour lines and a rust glow.
+- Left: the four steps. The active one expands and highlights, and each can be clicked.
+- Right: an animated **example** consultation for a fictional healthtech start-up. All of its figures are illustrative and are labelled as an example on the page.
+  - Examine: intake rows stream in (product, customers, money, team).
+  - Diagnose: result cards fill in (pathway stage, biggest gap).
+  - Prescribe: the first referral appears.
+  - Monitor: the next review appears and the green "Follow-up booked" bar shows.
+- js/site.js drives `data-phase` 0–4 while the panel is in view and then loops. Clicking a step jumps to it and stops the loop.
+- Reduced motion or no JavaScript: the finished state shows. Desktop uses a fixed minimum height so the page doesn't move; the stacked layout shows every step description.

@@ -206,19 +206,52 @@
   </div>
 </div>
 
+<!-- Method: a dark product panel (idea from the Spade "Analytics & AI" panel), rebuilt for the
+     clinic. Left: the four steps. Right: an animated EXAMPLE consultation for a fictional
+     company - intake rows stream in (Examine), result cards fill (Diagnose, Prescribe, Monitor).
+     js/site.js drives data-phase 0-4 while in view; clicking a step jumps to it and stops the
+     loop. Reduced motion / no JS: the finished state shows. All demo figures are illustrative. -->
 <section id="clinic" aria-labelledby="clinic-h">
   <div class="wrap">
-    <div class="head">
-      <p class="eyebrow">Method</p>
-      <h2 id="clinic-h">How the clinic works</h2>
-      <p class="lede">The same four steps for every company, whatever its sector or stage. You always see us first, and we stay responsible for the plan.</p>
+    <div class="method" data-phase="4">
+      <svg class="method-topo" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="currentColor"><path d="M620 40c120 40 190 160 150 270s-170 190-300 170S250 360 290 250 500 0 620 40Z"/><path d="M610 90c90 30 140 120 110 205s-130 140-230 125-160-100-130-185S520 60 610 90Z"/><path d="M600 140c60 20 95 85 75 145s-90 95-160 85-110-70-90-130 115-120 175-100Z"/><path d="M590 190c35 12 55 50 43 85s-52 55-92 49-64-40-52-75 66-71 101-59Z"/><path d="M640 -20c170 60 260 220 205 370S620 610 440 580 150 420 210 260 470-80 640-20Z"/><path d="M660 -80c210 80 330 280 260 470S640 720 410 680 40 470 120 270 450-160 660-80Z"/></g></svg>
+      <div class="method-copy">
+        <p class="eyebrow">Method</p>
+        <h2 id="clinic-h">How the clinic works</h2>
+        <p class="lede">The same four steps for every company, whatever its sector or stage. You always see us first, and we stay responsible for the plan.</p>
+        <ol class="m-steps">
+          <li data-step="1"><button type="button" class="m-step" aria-controls="method-demo"><span class="chip " aria-hidden="true">1</span><span class="m-text"><span class="term">Examine</span><span class="m-title">Consultation</span><span class="m-desc">A discovery session with our founder. We look at the product, the customers, the money and the team.</span></span></button></li>
+          <li data-step="2"><button type="button" class="m-step" aria-controls="method-demo"><span class="chip r" aria-hidden="true">2</span><span class="m-text"><span class="term">Diagnose</span><span class="m-title">Written diagnosis</span><span class="m-desc">A short report on where the company is, what is missing, and the order to fix it in.</span></span></button></li>
+          <li data-step="3"><button type="button" class="m-step" aria-controls="method-demo"><span class="chip " aria-hidden="true">3</span><span class="m-text"><span class="term">Prescribe</span><span class="m-title">Referral to specialists</span><span class="m-desc">We send you to the departments you need, with our notes, so no specialist starts from scratch.</span></span></button></li>
+          <li data-step="4"><button type="button" class="m-step" aria-controls="method-demo"><span class="chip g" aria-hidden="true">4</span><span class="m-text"><span class="term">Monitor</span><span class="m-title">Follow-up</span><span class="m-desc">Regular reviews against the plan. For many companies this becomes an adviser or board relationship.</span></span></button></li>
+        </ol>
+      </div>
+      <div class="demo" id="method-demo" aria-hidden="true">
+        <p class="demo-tag"><span class="dot"></span>Example consultation · a fictional healthtech start-up</p>
+        <div class="demo-grid">
+          <div class="demo-col">
+            <div class="scan">
+              <span class="scan-icon"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg></span>
+              <p class="scan-text">Monitoring against the plan</p>
+              <span class="scan-bar"><i></i><i></i><i></i><i></i></span>
+            </div>
+            <ul class="feed">
+              <li style="--k:0"><b>Product</b><span>Working prototype · 3 pilot sites</span></li>
+              <li style="--k:1"><b>Customers</b><span>Users keen · budget holder not identified</span></li>
+              <li style="--k:2"><b>Money</b><span>9 months runway · no revenue yet</span></li>
+              <li style="--k:3"><b>Team</b><span>2 founders · no board</span></li>
+            </ul>
+          </div>
+          <div class="demo-col">
+            <div class="out" data-at="2"><div><b>Pathway stage</b><span>Where the company is</span></div><strong>2 of 5</strong></div>
+            <div class="out" data-at="2"><div><b>Biggest gap</b><span>What is missing</span></div><strong>Buyer proof</strong></div>
+            <div class="out" data-at="3"><div><b>First referral</b><span>Specialist to see first</span></div><strong>Regulation</strong></div>
+            <div class="out" data-at="4"><div><b>Next review</b><span>Against the plan</span></div><strong>6 weeks</strong></div>
+            <div class="demo-cta" data-at="4">Follow-up booked</div>
+          </div>
+        </div>
+      </div>
     </div>
-    <ol class="steps">
-      <li><span class="chip" aria-hidden="true">1</span><span class="term">Examine</span><h3>Consultation</h3><p>A discovery session with our founder. We look at the product, the customers, the money and the team.</p></li>
-      <li><span class="chip r" aria-hidden="true">2</span><span class="term">Diagnose</span><h3>Written diagnosis</h3><p>A short report on where the company is, what is missing, and the order to fix it in.</p></li>
-      <li><span class="chip" aria-hidden="true">3</span><span class="term">Prescribe</span><h3>Referral to specialists</h3><p>We send you to the departments you need, with our notes, so no specialist starts from scratch.</p></li>
-      <li><span class="chip g" aria-hidden="true">4</span><span class="term">Monitor</span><h3>Follow-up</h3><p>Regular reviews against the plan. For many companies this becomes an adviser or board relationship.</p></li>
-    </ol>
   </div>
 </section>
 

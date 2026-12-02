@@ -135,6 +135,40 @@
     }
   }
 
+  /* Method panel: plays the example consultation (phases 1-4) while in view, then loops.
+     Clicking a step jumps to that phase and stops the loop. */
+  var method = document.querySelector('.method');
+  if (method) {
+    var steps = Array.prototype.slice.call(method.querySelectorAll('.m-steps li'));
+    var scanText = method.querySelector('.scan-text');
+    var LABELS = ['Starting the consultation', 'Examining the company', 'Writing the diagnosis', 'Referring to specialists', 'Monitoring against the plan'];
+    var DUR = [700, 3400, 2600, 2400, 4200];
+    var phase = 4, mTimer = 0, mStopped = false, mInView = false;
+    var show = function (n) {
+      phase = n;
+      method.setAttribute('data-phase', String(n));
+      scanText.textContent = LABELS[n];
+      steps.forEach(function (li, i) { li.classList.toggle('on', i + 1 === Math.max(n, 1)); });
+    };
+    var tick = function () {
+      clearTimeout(mTimer);
+      if (mStopped || reduce || !mInView) return;
+      mTimer = setTimeout(function () { show((phase + 1) % 5); tick(); }, DUR[phase]);
+    };
+    steps.forEach(function (li, i) {
+      li.querySelector('.m-step').addEventListener('click', function () { mStopped = true; clearTimeout(mTimer); show(i + 1); });
+    });
+    show(4);
+    if (!reduce && 'IntersectionObserver' in window) {
+      var started = false;
+      new IntersectionObserver(function (es) {
+        mInView = es[0].isIntersecting;
+        if (mInView && !started && !mStopped) { started = true; show(0); }
+        tick();
+      }, { threshold: 0.35 }).observe(method);
+    }
+  }
+
   /* Scroll reveals: add .in once the element is a quarter visible (the CSS does the rest). */
   var reveals = document.querySelectorAll('[data-reveal]');
   if ('IntersectionObserver' in window && !reduce) {
