@@ -169,12 +169,58 @@
     }
   }
 
+  /* Spotlight cards: the glow follows the pointer on any [data-spot] */
+  document.querySelectorAll('[data-spot]').forEach(function (el) {
+    el.addEventListener('pointermove', function (e) {
+      var r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+
+  /* Count-up numbers ([data-count]) when they scroll into view */
+  var counters = document.querySelectorAll('[data-count]');
+  if (!reduce && 'IntersectionObserver' in window) {
+    var cio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        cio.unobserve(e.target);
+        var el = e.target, end = +el.getAttribute('data-count'), t0 = performance.now(), D = 1100;
+        var step = function (now) {
+          var k = Math.min(1, (now - t0) / D); k = 1 - Math.pow(1 - k, 3);
+          el.textContent = Math.round(end * k);
+          if (k < 1) requestAnimationFrame(step);
+        };
+        el.textContent = '0';
+        requestAnimationFrame(step);
+      });
+    }, { threshold: 0.6 });
+    counters.forEach(function (el) { cio.observe(el); });
+  }
+
+  /* iSlot illustration: referral -> slot booked -> result back, then repeat, while in view */
+  var islot = document.querySelector('.islot-demo');
+  if (islot && !reduce && 'IntersectionObserver' in window) {
+    var iS = 3, iT = 0, iIn = false, iDur = [900, 1500, 1500, 3200];
+    var iTick = function () {
+      clearTimeout(iT);
+      if (!iIn) return;
+      iT = setTimeout(function () { iS = (iS + 1) % 4; islot.setAttribute('data-s', String(iS)); iTick(); }, iDur[iS]);
+    };
+    var iStarted = false;
+    new IntersectionObserver(function (es) {
+      iIn = es[0].isIntersecting;
+      if (iIn && !iStarted) { iStarted = true; iS = 0; islot.setAttribute('data-s', '0'); }
+      iTick();
+    }, { threshold: 0.4 }).observe(islot);
+  }
+
   /* Scroll reveals: add .in once the element is a quarter visible (the CSS does the rest). */
   var reveals = document.querySelectorAll('[data-reveal]');
   if ('IntersectionObserver' in window && !reduce) {
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { threshold: 0.25 });
+    }, { threshold: 0, rootMargin: '0px 0px -18% 0px' });
     reveals.forEach(function (el) { io.observe(el); });
   } else {
     reveals.forEach(function (el) { el.classList.add('in'); });

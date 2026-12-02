@@ -59,3 +59,13 @@ Then open http://localhost:8765.
   - Monitor: the next review appears and the green "Follow-up booked" bar shows.
 - js/site.js drives `data-phase` 0–4 while the panel is in view and then loops. Clicking a step jumps to it and stops the loop.
 - Reduced motion or no JavaScript: the finished state shows. Desktop uses a fixed minimum height so the page doesn't move; the stacked layout shows every step description.
+
+## Section upgrades (2 Dec 2026): Problem, Departments, iSlot, About
+
+These use well-known patterns from 21st.dev and godly.design, rebuilt in plain CSS and JS: spotlight cards, a bento grid, scroll line-draws, count-up numbers and a small looping illustration. The wording is unchanged, apart from short labels built from the agreed copy.
+
+- **Problem:** the heading stays fixed on the left (sticky) with a count-up of "5 warning signs". The five symptoms are numbered rows; their dividing lines draw in on scroll, and a cursor spotlight follows each row.
+- **Departments:** a bento grid with a legend. The 3 in-house departments are dark feature cards; the 6 by-referral ones are light cards. Each has a line icon and a spotlight border, and the cards rise in sequence.
+- **iSlot:** an **illustration**, not a screenshot: referral arrives → slot booked → result goes back, with the gaps closing in turn on a loop while in view. Who it's for, stage and why it's here sit in tiles below.
+- **About:** a count-up of "~17 years", "Every side of the table" tags, and a career timeline that draws in (clinical → buyer side → commercial → founder). There are no dates; Amit should still give the About section its final check.
+- js/site.js: spotlight (`[data-spot]`), count-up (`[data-count]`), the iSlot loop, and a more forgiving scroll trigger for reveals (rootMargin instead of a 25% threshold).

@@ -169,20 +169,23 @@
 </div>
 
 <main id="main">
-<section id="problem" aria-labelledby="problem-h">
-  <div class="wrap">
-    <div class="head">
+<section id="problem" class="problem" aria-labelledby="problem-h">
+  <!-- Problem: sticky heading + a numbered "warning signs" list that draws in on scroll, with a
+       cursor spotlight on each row (spotlight-card pattern). -->
+  <div class="wrap problem-grid">
+    <div class="problem-head">
       <p class="eyebrow">The problem</p>
       <h2 id="problem-h">Why good start-ups stall</h2>
       <p class="lede">Most start-ups that stall have a product that works. What they are missing is someone experienced in the room who has no day job in the business and can ask the awkward questions early.</p>
+      <p class="sx-count" aria-hidden="true"><span class="sx-big" data-count="5">5</span><span>warning signs<br>to catch early</span></p>
     </div>
-    <div class="fails">
-      <div class="fail"><h3>Building before anyone has agreed to pay</h3><p>Months go into the product. The first serious conversation about price happens after launch.</p></div>
-      <div class="fail"><h3>Selling to the wrong person</h3><p>The people who love the product are often not the people who hold the budget.</p></div>
-      <div class="fail"><h3>No proof a buyer trusts</h3><p>A demo and a few friendly users are not evidence. Buyers and investors want results they can check.</p></div>
-      <div class="fail"><h3>Governance left too late</h3><p>Contracts, data protection, regulation and IP get dealt with when a customer asks, and the deal waits while they are fixed.</p></div>
-      <div class="fail"><h3>A founder deciding alone</h3><p>With no independent challenge, the plan is only tested when the money starts to run out.</p></div>
-    </div>
+    <ol class="symptoms" data-reveal>
+        <li style="--i:0" data-spot><span class="sx-n">01</span><div class="sx-body"><h3>Building before anyone has agreed to pay</h3><p>Months go into the product. The first serious conversation about price happens after launch.</p></div></li>
+        <li style="--i:1" data-spot><span class="sx-n">02</span><div class="sx-body"><h3>Selling to the wrong person</h3><p>The people who love the product are often not the people who hold the budget.</p></div></li>
+        <li style="--i:2" data-spot><span class="sx-n">03</span><div class="sx-body"><h3>No proof a buyer trusts</h3><p>A demo and a few friendly users are not evidence. Buyers and investors want results they can check.</p></div></li>
+        <li style="--i:3" data-spot><span class="sx-n">04</span><div class="sx-body"><h3>Governance left too late</h3><p>Contracts, data protection, regulation and IP get dealt with when a customer asks, and the deal waits while they are fixed.</p></div></li>
+        <li style="--i:4" data-spot><span class="sx-n">05</span><div class="sx-body"><h3>A founder deciding alone</h3><p>With no independent challenge, the plan is only tested when the money starts to run out.</p></div></li>
+    </ol>
   </div>
 </section>
 
@@ -343,68 +346,95 @@
 <!-- Departments: specialist partners are not signed yet (handover README). Worded as areas of
      expertise, not named firms. Add partner names here only once agreements are in place. -->
 <section id="departments" aria-labelledby="departments-h">
+  <!-- Bento grid: the three in-house departments as dark feature cards, the six referral
+       departments as lighter cards. Spotlight border on hover; cards rise in sequence. -->
   <div class="wrap">
     <div class="head">
       <p class="eyebrow">Departments</p>
       <h2 id="departments-h">One front door, every specialist a growing company needs</h2>
       <p class="lede">We run some departments ourselves. For the others we refer you to specialists in that field. You are only sent to the ones your diagnosis calls for.</p>
     </div>
-    <div class="svc">
-      <div><h3>Commercial strategy</h3><p>Who holds the budget, how they buy, and the shortest credible route to a signed contract.</p><span class="who in">In-house</span></div>
-      <div><h3>Business case and health economics</h3><p>The cost and benefit case a buyer's finance team will accept, and the evidence plan behind it.</p><span class="who in">In-house</span></div>
-      <div><h3>Governance and board</h3><p>Board discipline, independent challenge and a non-executive when the company is ready for one.</p><span class="who in">In-house</span></div>
-      <div><h3>Regulation and clinical safety</h3><p>Medical device rules for software, clinical safety cases, data protection and cyber security.</p><span class="who">By referral</span></div>
-      <div><h3>Legal</h3><p>Founder agreements, customer contracts, employment and investment terms.</p><span class="who">By referral</span></div>
-      <div><h3>Intellectual property</h3><p>Patents, trade marks and a view on what is worth protecting.</p><span class="who">By referral</span></div>
-      <div><h3>Finance, tax and funding</h3><p>Financial model, investor tax reliefs, R&amp;D tax relief and grant applications.</p><span class="who">By referral</span></div>
-      <div><h3>Product and technology</h3><p>Build, technical review and senior technical leadership by the day.</p><span class="who">By referral</span></div>
-      <div><h3>Brand and marketing</h3><p>Positioning, go-to-market plan and launch.</p><span class="who">By referral</span></div>
+    <div class="depts" data-reveal>
+      <p class="d-legend"><span><i class="k in"></i>In-house, run by us</span><span><i class="k"></i>By referral to specialists</span></p>
+      <ul class="d-grid d-in">
+        <li class="dept in" style="--i:0" data-spot><span class="d-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="M12 2v3M22 12h-3"/></svg></span><h3>Commercial strategy</h3><p>Who holds the budget, how they buy, and the shortest credible route to a signed contract.</p><span class="who in">In-house</span></li>
+        <li class="dept in" style="--i:1" data-spot><span class="d-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><h3>Business case and health economics</h3><p>The cost and benefit case a buyer's finance team will accept, and the evidence plan behind it.</p><span class="who in">In-house</span></li>
+        <li class="dept in" style="--i:2" data-spot><span class="d-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14.5 14.2A6 6 0 0 1 22 20"/></svg></span><h3>Governance and board</h3><p>Board discipline, independent challenge and a non-executive when the company is ready for one.</p><span class="who in">In-house</span></li>
+      </ul>
+      <ul class="d-grid d-ref">
+        <li class="dept" style="--i:3" data-spot><span class="d-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.4 3.4 8.3 8 9 4.6-.7 8-4.6 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></span><h3>Regulation and clinical safety</h3><p>Medical device rules for software, clinical safety cases, data protection and cyber security.</p><span class="who">By referral</span></li>
+        <li class="dept" style="--i:4" data-spot><span class="d-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h7"/></svg></span><h3>Legal</h3><p>Founder agreements, customer contracts, employment and investment terms.</p><span class="who">By referral</span></li>
+        <li class="dept" style="--i:5" data-spot><span class="d-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z"/></svg></span><h3>Intellectual property</h3><p>Patents, trade marks and a view on what is worth protecting.</p><span class="who">By referral</span></li>
+        <li class="dept" style="--i:6" data-spot><span class="d-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><h3>Finance, tax and funding</h3><p>Financial model, investor tax reliefs, R&amp;D tax relief and grant applications.</p><span class="who">By referral</span></li>
+        <li class="dept" style="--i:7" data-spot><span class="d-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span><h3>Product and technology</h3><p>Build, technical review and senior technical leadership by the day.</p><span class="who">By referral</span></li>
+        <li class="dept" style="--i:8" data-spot><span class="d-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8"/></svg></span><h3>Brand and marketing</h3><p>Positioning, go-to-market plan and launch.</p><span class="who">By referral</span></li>
+      </ul>
     </div>
     <p class="note">We start with healthcare, where the rules are strictest and the route to a paying customer is longest. The clinic works the same way in other sectors, with the regulation department changed to suit.</p>
   </div>
 </section>
 
 <section class="band green" id="islot" aria-labelledby="islot-h">
-  <div class="wrap split">
-    <div class="stack">
-      <p class="eyebrow">We build too</p>
-      <h2 id="islot-h">iSlot: our own product, on the same pathway</h2>
-      <p class="lede">The advice comes from doing it. iSlot is booking and scheduling software for imaging departments, designed and built by our founder and now being taken to market.</p>
-      <ul class="ticks">
-        <li>A working product, already being shown to imaging services.</li>
-        <li>Built solo, from idea to working software.</li>
-        <li>Going through the same stages we take other founders through.</li>
-      </ul>
-      <div class="cta-row"><a class="btn ghost" href="#contact" data-topic="iSlot">Ask about iSlot</a></div>
+  <!-- iSlot: copy on the left; on the right an ILLUSTRATION (not a screenshot) of the journey
+       iSlot joins up - referral arrives, slot booked, result goes back - with the gaps closing in
+       turn (js/site.js loops data-s 0-3 while in view). Facts as tiles below. -->
+  <div class="wrap">
+    <div class="split islot-split">
+      <div class="stack">
+        <p class="eyebrow">We build too</p>
+        <h2 id="islot-h">iSlot: our own product, on the same pathway</h2>
+        <p class="lede">The advice comes from doing it. iSlot is booking and scheduling software for imaging departments, designed and built by our founder and now being taken to market.</p>
+        <ul class="ticks">
+          <li>A working product, already being shown to imaging services.</li>
+          <li>Built solo, from idea to working software.</li>
+          <li>Going through the same stages we take other founders through.</li>
+        </ul>
+        <div class="cta-row"><a class="btn ghost" href="#contact" data-topic="iSlot">Ask about iSlot <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </div>
+      <div class="islot-demo" data-s="3">
+        <p class="i-tag" aria-hidden="true"><span class="dot"></span>Illustration · the journey iSlot joins up</p>
+        <ol class="i-flow" aria-label="What iSlot fixes: the gaps between a referral arriving, a slot being booked and a result going back.">
+          <li data-at="1"><span class="i-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg></span><b>Referral arrives</b><span class="i-st" aria-hidden="true">Received</span></li>
+          <li class="gap" data-at="2" aria-hidden="true"><i></i></li>
+          <li data-at="2"><span class="i-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><b>Slot booked</b><span class="i-st" aria-hidden="true">Booked</span></li>
+          <li class="gap" data-at="3" aria-hidden="true"><i></i></li>
+          <li data-at="3"><span class="i-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-2"/></svg></span><b>Result goes back</b><span class="i-st" aria-hidden="true">Returned</span></li>
+        </ol>
+        <p class="i-caption">What it fixes: the gaps between a referral arriving, a slot being booked and a result going back.</p>
+      </div>
     </div>
-    <div class="panel">
-      <ul class="facts">
-        <li><b>What it fixes</b><span>The gaps between a referral arriving, a slot being booked and a result going back.</span></li>
-        <li><b>Who it's for</b><span>Imaging departments, community diagnostic centres and imaging networks.</span></li>
-        <li><b>Stage</b><span>Working MVP. Seeking pilot partners and early investment.</span></li>
-        <li><b>Why it's here</b><span>A non-executive who has built and sold a product gives different advice from one who has only reviewed them.</span></li>
-      </ul>
-    </div>
+    <ul class="i-facts">
+      <li data-spot><b>Who it's for</b><span>Imaging departments, community diagnostic centres and imaging networks.</span></li>
+      <li data-spot><b>Stage</b><span>Working MVP. Seeking pilot partners and early investment.</span></li>
+      <li data-spot><b>Why it's here</b><span>A non-executive who has built and sold a product gives different advice from one who has only reviewed them.</span></li>
+    </ul>
   </div>
 </section>
 
 <!-- About: content still needs a final check by Amit (handover README). -->
 <section id="about" aria-labelledby="about-h">
-  <div class="wrap split">
+  <!-- About: copy, a count-up of the years, "every side of the table" tags, and a career
+       timeline that draws in on scroll. Uses only facts from the agreed copy (no dates). -->
+  <div class="wrap split about-split">
     <div class="stack">
       <p class="eyebrow">About</p>
       <h2 id="about-h">Amit Chavda, founder</h2>
       <p>Amit has spent around 17 years taking products and services from idea to paying customer, and has sat on every side of the table. He started in clinical practice, moved into public-sector analytics and commissioning, and then into senior commercial and consulting roles in technology and AI.</p>
       <p>He has been the user, the budget holder, the person writing the business case and the person carrying the sales target. That is what he brings to a founder: he knows why each of those people says no, and what gets them to yes.</p>
+      <div class="a-stat" aria-hidden="true"><span class="a-num">~<span data-count="17">17</span></span><span class="a-lbl">years from idea<br>to paying customer</span></div>
+      <div class="a-sides" data-reveal>
+        <p class="a-sides-h">Every side of the table</p>
+        <ul><li style="--i:0">The user</li><li style="--i:1">The budget holder</li><li style="--i:2">The business-case writer</li><li style="--i:3">The seller with the target</li></ul>
+      </div>
     </div>
-    <div class="panel">
-      <ul class="facts">
-        <li><b>Commercial</b><span>Managing Consultant at Siemens Healthineers; a senior role at Ergéa, taking a digital portfolio from idea through prototyping to commercialisation; business development in medical AI.</span></li>
-        <li><b>Buyer side</b><span>NHS England, Croydon CCG, and analytics roles in commissioning support units.</span></li>
-        <li><b>Founder</b><span>Designed and built iSlot.</span></li>
-        <li><b>Education</b><span>MSc Health Economics (Economic Evaluation of Healthcare); BSc Diagnostic Radiography.</span></li>
-        <li><b>Method</b><span>Lean continuous improvement.</span></li>
-      </ul>
+    <div>
+      <ol class="career" data-reveal>
+        <li style="--i:0"><span class="c-k">Clinical practice</span><h3>Started as a clinician</h3><p>BSc Diagnostic Radiography, then clinical practice.</p></li>
+        <li style="--i:1"><span class="c-k">Buyer side</span><h3>Analytics and commissioning</h3><p>NHS England, Croydon CCG, and analytics roles in commissioning support units.</p></li>
+        <li style="--i:2"><span class="c-k">Commercial</span><h3>Technology and AI</h3><p>Managing Consultant at Siemens Healthineers; a senior role at Ergéa, taking a digital portfolio from idea through prototyping to commercialisation; business development in medical AI.</p></li>
+        <li style="--i:3" class="now"><span class="c-k">Founder</span><h3>Builder and adviser</h3><p>Designed and built iSlot. Now runs digitalclinic.ai.</p></li>
+      </ol>
+      <p class="c-foot"><b>Education</b> MSc Health Economics (Economic Evaluation of Healthcare); BSc Diagnostic Radiography. <b>Method</b> Lean continuous improvement.</p>
     </div>
   </div>
 </section>
