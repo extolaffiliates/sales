@@ -69,3 +69,14 @@ These use well-known patterns from 21st.dev and godly.design, rebuilt in plain C
 - **iSlot:** an **illustration**, not a screenshot, of an imaging day-planner: MRI 1, MRI 2 and CT lanes from 08:00 to 13:00, with a "now" line. It loops while in view. A new referral lands in the inbox and the free MRI 2 gap pulses. The referral moves into the gap (10:30), the slot fills as the scan runs, and "Result sent back to referrer" slides up. A three-step strip underneath stays in sync. Who it's for, stage and why it's here sit in tiles below. (Rebuilt 2 Dec after feedback that the first version looked cheap.)
 - **About:** a count-up of "~17 years", "Every side of the table" tags, and a career timeline that draws in (clinical → buyer side → commercial → founder). There are no dates; Amit should still give the About section its final check.
 - js/site.js: spotlight (`[data-spot]`), count-up (`[data-count]`), the iSlot loop, and a more forgiving scroll trigger for reveals (rootMargin instead of a 25% threshold).
+
+## Contact section (2 Dec 2026): redesigned enquiry form
+
+- **Left:** the heading and intro, a three-step "what happens next" list (you tell us → we reply with how it works and what it costs → consultation, then the diagnosis) and a "Prefer email?" card with a copy button.
+- **Right:** an elevated enquiry card with:
+  - topic chips (Consultation / Adviser or NED / A project / iSlot);
+  - optional pathway-stage chips (the five stages, plus "Not sure");
+  - name and company, email, and the message with a character counter;
+  - a full-width glow "Send enquiry" button.
+- There is still no backend. Sending opens the visitor's email app with the subject "<Topic> enquiry: <Company or name>", and the body includes the topic and the stage. The "Ask about iSlot" link pre-selects the iSlot topic.
+- hello@digitalclinic.ai is still a placeholder.

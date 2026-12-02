@@ -484,48 +484,78 @@
 </section>
 
 <section class="band contact" id="contact" aria-labelledby="contact-h">
-  <div class="wrap">
-    <div class="split">
-      <div class="stack">
-        <p class="eyebrow">Next step</p>
-        <h2 id="contact-h">Book a first consultation.</h2>
-        <p class="lede">Start-ups and scale-ups are welcome at any stage, including before there is a product. Tell us about the company and we will reply with how the consultation works and what it costs.</p>
-      </div>
-      <!-- PLACEHOLDER: hello@digitalclinic.ai is not set up yet. Replace it here (form action,
-           data-to, the link below) and in the JSON-LD, llms.txt and privacy.html once the real
-           address exists. The form has no backend: it opens the visitor's email app. -->
-      <form id="contact-form" action="mailto:hello@digitalclinic.ai" method="post" enctype="text/plain" data-to="hello@digitalclinic.ai" novalidate>
-        <div class="field">
-          <label for="f-name">Your name</label>
-          <input id="f-name" name="name" type="text" autocomplete="name" required>
-        </div>
-        <div class="field">
-          <label for="f-company">Company</label>
-          <input id="f-company" name="company" type="text" autocomplete="organization">
-        </div>
-        <div class="field full">
-          <label for="f-email">Your email</label>
-          <input id="f-email" name="email" type="email" autocomplete="email" required>
-        </div>
-        <div class="field full">
-          <label for="f-message">About the company</label>
-          <span class="hint" id="f-message-hint">What it does, its stage, and what you would like help with.</span>
-          <textarea id="f-message" name="message" aria-describedby="f-message-hint" required></textarea>
-        </div>
-        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
-        <div class="form-end">
-          <button class="btn" type="submit">Open my email app</button>
-          <p>This opens your email app with the message filled in, ready for you to send. Nothing is stored on this site.</p>
-        </div>
-      </form>
-    </div>
-    <div class="mail">
-      <img class="logo" src="images/logo-on-dark.svg" alt="" width="63" height="44">
-      <div>
+  <!-- Contact: left = what happens next + direct email; right = the enquiry card. The form has
+       no backend: it opens the visitor's email app with a subject and body built from the
+       fields (topic, pathway stage, name, company, email, message).
+       PLACEHOLDER: hello@digitalclinic.ai is not set up yet. Replace it here (form data-to, the
+       link below) and in the JSON-LD, llms.txt and privacy.html once the real address exists. -->
+  <div class="wrap contact-grid">
+    <div class="contact-copy">
+      <p class="eyebrow">Next step</p>
+      <h2 id="contact-h">Book a first consultation.</h2>
+      <p class="lede">Start-ups and scale-ups are welcome at any stage, including before there is a product. Tell us about the company and we will reply with how the consultation works and what it costs.</p>
+      <ol class="next">
+        <li><span class="nx-n">1</span><div><b>You tell us about the company</b><span>A few lines is enough: what it does, its stage, and where you want help.</span></div></li>
+        <li><span class="nx-n">2</span><div><b>We reply with the details</b><span>How the consultation works and what it costs.</span></div></li>
+        <li><span class="nx-n g">3</span><div><b>Consultation, then your diagnosis</b><span>A discovery session with our founder, then a short written report.</span></div></li>
+      </ol>
+      <div class="mail">
+        <span class="mail-k">Prefer email?</span>
         <a id="email" href="mailto:hello@digitalclinic.ai">hello@digitalclinic.ai</a>
         <button class="copy" id="copy-email" type="button">Copy address</button>
       </div>
     </div>
+
+    <form id="contact-form" class="enquiry" data-to="hello@digitalclinic.ai" novalidate>
+      <div class="enq-head">
+        <span class="enq-dot" aria-hidden="true"></span>
+        <p>New enquiry</p>
+      </div>
+      <fieldset class="group">
+        <legend>What would you like to talk about?</legend>
+        <div class="opts">
+            <label class="opt"><input type="radio" name="topic" value="Consultation" checked><span>Consultation</span></label>
+            <label class="opt"><input type="radio" name="topic" value="Adviser or non-executive"><span>Adviser or NED</span></label>
+            <label class="opt"><input type="radio" name="topic" value="A defined project"><span>A project</span></label>
+            <label class="opt"><input type="radio" name="topic" value="iSlot"><span>iSlot</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="group">
+        <legend>Where is the company on the pathway? <em>Optional</em></legend>
+        <div class="opts">
+            <label class="opt"><input type="radio" name="stage" value="Idea"><span>Idea</span></label>
+            <label class="opt"><input type="radio" name="stage" value="Proof of principle"><span>Proof of principle</span></label>
+            <label class="opt"><input type="radio" name="stage" value="Ready to sell"><span>Ready to sell</span></label>
+            <label class="opt"><input type="radio" name="stage" value="First customers"><span>First customers</span></label>
+            <label class="opt"><input type="radio" name="stage" value="Commercialisation"><span>Commercialisation</span></label>
+            <label class="opt"><input type="radio" name="stage" value="Not sure"><span>Not sure</span></label>
+        </div>
+      </fieldset>
+      <div class="row2">
+        <div class="field">
+          <label for="f-name">Your name</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" placeholder="Jane Smith" required>
+        </div>
+        <div class="field">
+          <label for="f-company">Company <em>Optional</em></label>
+          <input id="f-company" name="company" type="text" autocomplete="organization" placeholder="Company name">
+        </div>
+      </div>
+      <div class="field">
+        <label for="f-email">Your email</label>
+        <input id="f-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required>
+      </div>
+      <div class="field">
+        <label for="f-message">About the company</label>
+        <textarea id="f-message" name="message" aria-describedby="f-message-hint" maxlength="1500" placeholder="What it does, its stage, and what you would like help with." required></textarea>
+        <span class="hint" id="f-message-hint"><span>A few lines is plenty.</span><span class="count" aria-hidden="true">0 / 1500</span></span>
+      </div>
+      <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+      <div class="form-end">
+        <button class="btn glow" type="submit">Send enquiry <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <p><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Opens your email app with everything filled in, ready to send. Nothing is stored on this site.</p>
+      </div>
+    </form>
   </div>
 </section>
 </main>

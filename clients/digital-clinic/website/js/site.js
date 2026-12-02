@@ -285,32 +285,42 @@
     });
   }
 
-  /* Contact form: no backend. Builds a mailto link with subject and body and opens the
-     visitor's email app. */
+  /* Contact form: no backend. Builds a mailto link (subject and body from the topic, pathway
+     stage, name, company, email and message) and opens the visitor's email app. */
   var form = document.getElementById('contact-form');
   if (form) {
     var status = document.getElementById('form-status');
     var msg = form.querySelector('#f-message');
+    var count = form.querySelector('.count');
     var to = form.getAttribute('data-to');
+    var radio = function (n) { var r = form.querySelector('input[name="' + n + '"]:checked'); return r ? r.value : ''; };
 
+    /* "Ask about iSlot" and similar links pre-select the matching topic */
     document.querySelectorAll('[data-topic]').forEach(function (a) {
       a.addEventListener('click', function () {
-        if (!msg.value) msg.value = 'I would like to hear more about ' + a.getAttribute('data-topic') + '.\n\n';
+        var r = form.querySelector('input[name="topic"][value="' + a.getAttribute('data-topic') + '"]');
+        if (r) r.checked = true;
       });
     });
+
+    if (count) {
+      var upd = function () { count.textContent = msg.value.length + ' / ' + msg.maxLength; };
+      msg.addEventListener('input', upd); upd();
+    }
 
     var check = function (input) {
       var ok = input.checkValidity();
       input.setAttribute('aria-invalid', ok ? 'false' : 'true');
       return ok;
     };
-    form.querySelectorAll('input, textarea').forEach(function (input) {
+    form.querySelectorAll('input:not([type="radio"]), textarea').forEach(function (input) {
       input.addEventListener('blur', function () { if (input.value) check(input); });
       input.addEventListener('input', function () { if (input.getAttribute('aria-invalid') === 'true') check(input); });
     });
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
+      status.classList.remove('ok');
       var fields = ['f-name', 'f-email', 'f-message'].map(function (id) { return document.getElementById(id); });
       var bad = fields.filter(function (f) { return !check(f); });
       if (bad.length) {
@@ -322,9 +332,15 @@
       var name = form.elements.namedItem('name').value.trim();
       var company = form.elements.namedItem('company').value.trim();
       var email = form.elements.namedItem('email').value.trim();
-      var subject = 'Consultation enquiry' + (company ? ': ' + company : ': ' + name);
-      var body = msg.value.trim() + '\n\n' + name + (company ? '\n' + company : '') + '\n' + email;
+      var topic = radio('topic') || 'Consultation';
+      var stage = radio('stage');
+      var subject = topic + ' enquiry: ' + (company || name);
+      var body = msg.value.trim() + '\n\n' +
+        'Topic: ' + topic + '\n' +
+        (stage ? 'Stage on the pathway: ' + stage + '\n' : '') +
+        '\n' + name + (company ? '\n' + company : '') + '\n' + email;
       window.location.href = 'mailto:' + to + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      status.classList.add('ok');
       status.textContent = 'Your email app should now be open with the message ready to send. If nothing opened, email ' + to + ' directly.';
     });
   }
